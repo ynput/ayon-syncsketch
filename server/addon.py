@@ -13,7 +13,7 @@ from ayon_server.forms import SimpleForm, FormSelectOption
 
 from .settings import SyncsketchSettings
 
-# 'client_types' is not available on older servers
+# 'client_types' is available since ayon-server 1.17.9
 kwargs: dict[str, list[str]] = {}
 if "client_types" in getattr(SimpleActionManifest, "model_fields", {}):
     kwargs["client_types"] = ["web"]
