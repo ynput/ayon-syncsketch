@@ -13,6 +13,11 @@ from ayon_server.forms import SimpleForm, FormSelectOption
 
 from .settings import SyncsketchSettings
 
+# 'client_types' is not available on older servers
+kwargs: dict[str, list[str]] = {}
+if "client_types" in getattr(SimpleActionManifest, "model_fields", {}):
+    kwargs["client_types"] = ["web"]
+
 
 @dataclass
 class ActionProjectSelection:
@@ -45,6 +50,7 @@ class SyncsketchAddon(BaseServerAddon):
                     "color": "#ffffff",
                 },
                 order=100,
+                **kwargs,
             ),
             SimpleActionManifest(
                 label="Pull from SyncSketch",
@@ -58,6 +64,7 @@ class SyncsketchAddon(BaseServerAddon):
                     "color": "#ffffff",
                 },
                 order=100,
+                **kwargs,
             ),
         ]
 
