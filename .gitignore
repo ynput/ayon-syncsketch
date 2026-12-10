@@ -169,3 +169,4 @@ service/poetry.lock
 
 # ignore mkdocs build
 site/
+.docs-setup/
